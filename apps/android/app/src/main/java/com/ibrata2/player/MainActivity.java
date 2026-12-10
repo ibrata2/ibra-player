@@ -72,7 +72,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * iBRA PLAYER for car head units, phones and tablets.
+ * IBRA PLAYER for car head units, phones and tablets.
  * Layout adapts to any screen: 7" 1024×600, 10" 1280×720, ultra-wide 1920×720,
  * portrait "Tesla-style" screens and phones. Touch, rotary/D-pad and steering-wheel keys.
  */
@@ -139,6 +139,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         prefs = new Prefs(this);
         Tr.setArabic(prefs.arabic());
+        NxCar.connect(this);
         pendingAutoplay = getIntent().getBooleanExtra(EXTRA_AUTOPLAY, false);
         if (Intent.ACTION_VIEW.equals(getIntent().getAction())) pendingViewUri = getIntent().getData();
         buildUi();
@@ -1186,6 +1187,10 @@ public final class MainActivity extends Activity {
         keys.addView(testTitle);
         lastKeyView = text(KeyBus.lastEvent.isEmpty() ? Tr.t("pressAny") : KeyBus.lastEvent, 18, g.accent, true);
         keys.addView(lastKeyView);
+        if (NxCar.installed(this)) {
+            keys.addView(text(Tr.t(NxCar.available() ? "carServiceOn" : "carServiceWait"), 14,
+                    NxCar.available() ? g.accent : g.muted, true));
+        }
         keys.addView(text(Tr.t("unitTip"), 13, g.muted, false));
 
         LinearLayout play = section(col, Tr.t("playback"));
@@ -1223,7 +1228,7 @@ public final class MainActivity extends Activity {
         LinearLayout at = new LinearLayout(this);
         at.setOrientation(LinearLayout.VERTICAL);
         at.setPadding(px(14), 0, px(14), 0);
-        at.addView(text("iBRA PLAYER", 22, g.text, true));
+        at.addView(text("IBRA PLAYER", 22, g.text, true));
         String ver = "";
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         at.addView(text(Tr.t("version") + " " + ver, 14, g.muted, false));

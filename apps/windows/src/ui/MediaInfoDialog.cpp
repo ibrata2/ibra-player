@@ -18,7 +18,7 @@ static QString bitrate(qint64 bps) {
 }
 
 MediaInfoDialog::MediaInfoDialog(const QJsonObject &o, QWidget *parent) : QDialog(parent) {
-    setWindowTitle(T("act.mediaInfo") + " — iBRA PLAYER");
+    setWindowTitle(T("act.mediaInfo") + " — IBRA PLAYER");
     resize(640, 640);
     QList<QPair<QString, QString>> rows;
     auto add = [&](const char *key, const QString &v) { if (!v.isEmpty() && v != "0") rows.append({T(key), v}); };

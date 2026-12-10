@@ -26,7 +26,7 @@ table = "\n".join(["| File | Loaded | Playing | Advanced | Video | Audio | Decod
                    "|---|---|---|---|---|---|---|---|"] + rows)
 print(table)
 with open(sys.argv[2], "w", encoding="utf-8") as f:
-    f.write("## iBRA PLAYER self-test on Windows\n\n" + table + "\n")
+    f.write("## IBRA PLAYER self-test on Windows\n\n" + table + "\n")
 if failed:
     print("\nFAILED:", ", ".join(failed))
     sys.exit(1)

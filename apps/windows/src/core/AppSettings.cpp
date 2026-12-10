@@ -56,7 +56,7 @@ const QMap<QString, QVariant> &AppSettings::defaults() {
         m["video/toneMapping"] = "auto";
         m["video/scale"] = "bilinear";       // bilinear (fast) | spline36 | ewa_lanczossharp (quality)
         m["video/debandFilter"] = false;
-        m["video/screenshotDir"] = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/iBRA PLAYER";
+        m["video/screenshotDir"] = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/IBRA PLAYER";
         // Audio
         m["audio/output"] = "auto";          // auto | wasapi | openal | sdl
         m["audio/exclusive"] = false;

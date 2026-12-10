@@ -24,7 +24,7 @@
 #endif
 
 namespace {
-const wchar_t *kProgId = L"iBRAPLAYER.Media";
+const wchar_t *kProgId = L"IBRAPLAYER.Media";
 
 QString exePath() { return QDir::toNativeSeparators(QCoreApplication::applicationFilePath()); }
 
@@ -81,12 +81,12 @@ bool Platform::registerContextMenu() {
     const QString exe = exePath();
     bool ok = true;
     for (const QString &base : shellTargets()) {
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Play", "", "Play with iBRA PLAYER");
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Play", "Icon", "\"" + exe + "\",0");
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Play\\command", "", "\"" + exe + "\" \"%1\"");
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Enqueue", "", "Add to iBRA PLAYER playlist");
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Enqueue", "Icon", "\"" + exe + "\",0");
-        ok &= setKey(base + "\\shell\\iBRAPLAYER.Enqueue\\command", "", "\"" + exe + "\" --enqueue \"%1\"");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Play", "", "Play with IBRA PLAYER");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Play", "Icon", "\"" + exe + "\",0");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Play\\command", "", "\"" + exe + "\" \"%1\"");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Enqueue", "", "Add to IBRA PLAYER playlist");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Enqueue", "Icon", "\"" + exe + "\",0");
+        ok &= setKey(base + "\\shell\\IBRAPLAYER.Enqueue\\command", "", "\"" + exe + "\" --enqueue \"%1\"");
     }
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
     return ok;
@@ -94,7 +94,7 @@ bool Platform::registerContextMenu() {
 
 bool Platform::isContextMenuRegistered() {
     HKEY key;
-    const QString p = "Software\\Classes\\SystemFileAssociations\\.mp4\\shell\\iBRAPLAYER.Play";
+    const QString p = "Software\\Classes\\SystemFileAssociations\\.mp4\\shell\\IBRAPLAYER.Play";
     if (RegOpenKeyExW(HKEY_CURRENT_USER, reinterpret_cast<LPCWSTR>(p.utf16()), 0, KEY_READ, &key) != ERROR_SUCCESS) return false;
     RegCloseKey(key);
     return true;
@@ -104,29 +104,29 @@ bool Platform::registerFileAssociations(const QStringList &extensions) {
     const QString exe = exePath();
     const QString prog = QString::fromWCharArray(kProgId);
     bool ok = true;
-    ok &= setKey("Software\\Classes\\" + prog, "", "iBRA PLAYER media file");
+    ok &= setKey("Software\\Classes\\" + prog, "", "IBRA PLAYER media file");
     ok &= setKey("Software\\Classes\\" + prog + "\\DefaultIcon", "", "\"" + exe + "\",0");
     ok &= setKey("Software\\Classes\\" + prog + "\\shell\\open\\command", "", "\"" + exe + "\" \"%1\"");
     const QString app = "Software\\Classes\\Applications\\" + QFileInfo(exe).fileName();
-    ok &= setKey(app, "FriendlyAppName", "iBRA PLAYER");
+    ok &= setKey(app, "FriendlyAppName", "IBRA PLAYER");
     ok &= setKey(app + "\\shell\\open\\command", "", "\"" + exe + "\" \"%1\"");
-    const QString caps = "Software\\iBRA PLAYER\\Capabilities";
-    ok &= setKey(caps, "ApplicationName", "iBRA PLAYER");
-    ok &= setKey(caps, "ApplicationDescription", "iBRA PLAYER media player");
+    const QString caps = "Software\\IBRA PLAYER\\Capabilities";
+    ok &= setKey(caps, "ApplicationName", "IBRA PLAYER");
+    ok &= setKey(caps, "ApplicationDescription", "IBRA PLAYER media player");
     for (const QString &e : extensions) {
         ok &= setKey("Software\\Classes\\." + e + "\\OpenWithProgids", prog, "");
         ok &= setKey(app + "\\SupportedTypes", "." + e, "");
         ok &= setKey(caps + "\\FileAssociations", "." + e, prog);
     }
-    ok &= setKey("Software\\RegisteredApplications", "iBRA PLAYER", caps);
+    ok &= setKey("Software\\RegisteredApplications", "IBRA PLAYER", caps);
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
     return ok;
 }
 
 bool Platform::unregisterAll() {
     for (const QString &base : shellTargets()) {
-        deleteTree(base + "\\shell\\iBRAPLAYER.Play");
-        deleteTree(base + "\\shell\\iBRAPLAYER.Enqueue");
+        deleteTree(base + "\\shell\\IBRAPLAYER.Play");
+        deleteTree(base + "\\shell\\IBRAPLAYER.Enqueue");
     }
     const QString prog = QString::fromWCharArray(kProgId);
     deleteTree("Software\\Classes\\" + prog);
@@ -139,10 +139,10 @@ bool Platform::unregisterAll() {
         }
     }
     deleteTree("Software\\Classes\\Applications\\" + QFileInfo(exePath()).fileName());
-    deleteTree("Software\\iBRA PLAYER\\Capabilities");
+    deleteTree("Software\\IBRA PLAYER\\Capabilities");
     HKEY reg;
     if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\RegisteredApplications", 0, KEY_SET_VALUE, &reg) == ERROR_SUCCESS) {
-        RegDeleteValueW(reg, L"iBRA PLAYER");
+        RegDeleteValueW(reg, L"IBRA PLAYER");
         RegCloseKey(reg);
     }
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);

@@ -1,4 +1,4 @@
-// iBRA PLAYER — برمجة و تطوير ابراهيم الخزرجي
+// IBRA PLAYER — برمجة و تطوير ابراهيم الخزرجي
 #include <QApplication>
 #include <QSplashScreen>
 #include <QLocalServer>
@@ -23,7 +23,7 @@
 #include "core/Playlist.h"
 
 static QString serverName() {
-    return QStringLiteral("iBRA-PLAYER-") + qEnvironmentVariable("USERNAME", qEnvironmentVariable("USER", "user"));
+    return QStringLiteral("IBRA-PLAYER-") + qEnvironmentVariable("USERNAME", qEnvironmentVariable("USER", "user"));
 }
 
 static QStringList absoluteArgs(const QStringList &args) {
@@ -60,7 +60,7 @@ static QPixmap splashPixmap() {
     f.setLetterSpacing(QFont::AbsoluteSpacing, 4);
     p.setFont(f);
     p.setPen(Qt::white);
-    p.drawText(QRect(0, 170, 520, 44), Qt::AlignCenter, "iBRA PLAYER");
+    p.drawText(QRect(0, 170, 520, 44), Qt::AlignCenter, "IBRA PLAYER");
     f.setPixelSize(13);
     f.setBold(false);
     f.setLetterSpacing(QFont::AbsoluteSpacing, 0);
@@ -109,9 +109,9 @@ int main(int argc, char *argv[]) {
 #endif
     QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
     QApplication app(argc, argv);
-    QApplication::setApplicationName("iBRA PLAYER");
-    QApplication::setApplicationDisplayName("iBRA PLAYER");
-    QApplication::setOrganizationName(QString());   // data lives in %APPDATA%\\iBRA PLAYER
+    QApplication::setApplicationName("IBRA PLAYER");
+    QApplication::setApplicationDisplayName("IBRA PLAYER");
+    QApplication::setOrganizationName(QString());   // data lives in %APPDATA%\\IBRA PLAYER
     QApplication::setApplicationVersion(IBRA_VERSION);
     QApplication::setStyle(QStyleFactory::create("Fusion"));
     QApplication::setWindowIcon(QIcon(":/brand/logo.png"));

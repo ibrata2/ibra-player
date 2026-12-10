@@ -145,7 +145,7 @@ MpvWidget::MpvWidget(QWidget *parent) : QOpenGLWidget(parent) {
     std::setlocale(LC_NUMERIC, "C");
 
     m_mpv = mpv_create();
-    if (!m_mpv) qFatal("iBRA PLAYER: could not create the mpv playback engine");
+    if (!m_mpv) qFatal("IBRA PLAYER: could not create the mpv playback engine");
 
     // Engine defaults. Everything user-facing is overridden later from settings.
     mpv_set_option_string(m_mpv, "vo", "libmpv");
@@ -170,7 +170,7 @@ MpvWidget::MpvWidget(QWidget *parent) : QOpenGLWidget(parent) {
     mpv_set_option_string(m_mpv, "cache", "auto");
     mpv_set_option_string(m_mpv, "image-display-duration", "inf");
 
-    if (mpv_initialize(m_mpv) < 0) qFatal("iBRA PLAYER: could not initialise mpv");
+    if (mpv_initialize(m_mpv) < 0) qFatal("IBRA PLAYER: could not initialise mpv");
     mpv_request_log_messages(m_mpv, "warn");
 
     mpv_observe_property(m_mpv, 0, "time-pos", MPV_FORMAT_DOUBLE);
@@ -427,7 +427,7 @@ void MpvWidget::setHardwareDecoding(const QString &mode) { setProperty("hwdec", 
 void MpvWidget::screenshot(const QString &dir) {
     QDir().mkpath(dir);
     const QString base = QFileInfo(m_path).completeBaseName().left(60);
-    const QString file = QDir(dir).filePath(QString("%1_%2.png").arg(base.isEmpty() ? "iBRA" : base,
+    const QString file = QDir(dir).filePath(QString("%1_%2.png").arg(base.isEmpty() ? "IBRA" : base,
                           QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss")));
     command({"screenshot-to-file", file, "subtitles"});
 }

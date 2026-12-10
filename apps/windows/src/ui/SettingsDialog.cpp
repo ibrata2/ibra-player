@@ -42,7 +42,7 @@
 
 SettingsDialog::SettingsDialog(QWidget *parent) : QDialog(parent) {
     if (auto *mw = qobject_cast<MainWindow *>(parent)) m_engine = mw->engine();
-    setWindowTitle(T("act.settings") + " — iBRA PLAYER");
+    setWindowTitle(T("act.settings") + " — IBRA PLAYER");
     resize(900, 620);
     auto *root = new QVBoxLayout(this);
     auto *body = new QHBoxLayout;
@@ -68,17 +68,17 @@ SettingsDialog::SettingsDialog(QWidget *parent) : QDialog(parent) {
     root->addLayout(buttons);
     connect(close, &QPushButton::clicked, this, &QDialog::accept);
     connect(exp, &QPushButton::clicked, this, [this] {
-        const QString f = QFileDialog::getSaveFileName(this, T("set.export"), "iBRA-PLAYER-settings.ini", "INI (*.ini)");
-        if (!f.isEmpty()) QMessageBox::information(this, "iBRA PLAYER", AppSettings::instance()->exportTo(f) ? T("set.exported") : T("dlg.saveFailed"));
+        const QString f = QFileDialog::getSaveFileName(this, T("set.export"), "IBRA-PLAYER-settings.ini", "INI (*.ini)");
+        if (!f.isEmpty()) QMessageBox::information(this, "IBRA PLAYER", AppSettings::instance()->exportTo(f) ? T("set.exported") : T("dlg.saveFailed"));
     });
     connect(imp, &QPushButton::clicked, this, [this] {
         const QString f = QFileDialog::getOpenFileName(this, T("set.import"), QString(), "INI (*.ini)");
         if (f.isEmpty()) return;
-        if (AppSettings::instance()->importFrom(f)) { QMessageBox::information(this, "iBRA PLAYER", T("set.imported")); accept(); }
-        else QMessageBox::warning(this, "iBRA PLAYER", T("set.importFailed"));
+        if (AppSettings::instance()->importFrom(f)) { QMessageBox::information(this, "IBRA PLAYER", T("set.imported")); accept(); }
+        else QMessageBox::warning(this, "IBRA PLAYER", T("set.importFailed"));
     });
     connect(def, &QPushButton::clicked, this, [this] {
-        if (QMessageBox::question(this, "iBRA PLAYER", T("q.restoreDefaults")) != QMessageBox::Yes) return;
+        if (QMessageBox::question(this, "IBRA PLAYER", T("q.restoreDefaults")) != QMessageBox::Yes) return;
         AppSettings::instance()->restoreDefaults();
         accept();
     });
@@ -396,7 +396,7 @@ void SettingsDialog::buildPages() {
         auto *clear = new QPushButton(T("act.clearRecent"));
         connect(clear, &QPushButton::clicked, this, [this] {
             Library::instance()->clearHistory();
-            QMessageBox::information(this, "iBRA PLAYER", T("set.historyCleared"));
+            QMessageBox::information(this, "IBRA PLAYER", T("set.historyCleared"));
         });
         f->addRow(clear);
         check(f, "set.redactLogs", "privacy/redactLogs");
@@ -429,7 +429,7 @@ void SettingsDialog::buildPages() {
         f->addRow(T("int.ctx"), ctx);
         auto *assoc = new QPushButton(T("int.assocButton"));
         connect(assoc, &QPushButton::clicked, this, [this] {
-            if (QMessageBox::question(this, "iBRA PLAYER", T("q.assoc")) != QMessageBox::Yes) return;
+            if (QMessageBox::question(this, "IBRA PLAYER", T("q.assoc")) != QMessageBox::Yes) return;
             QStringList ext = Playlist::mediaExtensions();
             ext.removeAll("jpg"); ext.removeAll("jpeg"); ext.removeAll("png"); ext.removeAll("webp"); ext.removeAll("bmp");
             ext.removeAll("gif"); ext.removeAll("tif"); ext.removeAll("tiff"); ext.removeAll("avif"); ext.removeAll("jxl");

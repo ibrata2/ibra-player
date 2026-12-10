@@ -38,7 +38,7 @@ import java.util.Map;
 
 /**
  * Owns the player. Because it publishes a MediaSession, the head unit's
- * steering-wheel media buttons reach iBRA PLAYER even when another app
+ * steering-wheel media buttons reach IBRA PLAYER even when another app
  * (maps, radio screen…) is in the foreground.
  */
 @OptIn(markerClass = UnstableApi.class)
@@ -66,7 +66,12 @@ public final class PlaybackService extends MediaSessionService {
         return s != null && s.player != null && s.player.getMediaItemCount() > 0;
     }
 
-    /** True when iBRA PLAYER is the player the user is currently using. */
+    static boolean isPlaying() {
+        PlaybackService s = instance;
+        return s != null && s.player != null && s.player.isPlaying();
+    }
+
+    /** True when IBRA PLAYER is the player the user is currently using. */
     static boolean isActivePlayer() {
         PlaybackService s = instance;
         return s != null && s.player != null && s.player.getMediaItemCount() > 0
@@ -163,6 +168,8 @@ public final class PlaybackService extends MediaSessionService {
             @Override public void onIsPlayingChanged(boolean playing) {
                 lastActive = android.os.SystemClock.elapsedRealtime();
                 saveState();
+                // Yunovo head units (Pioneer Y6…): tell the car service so the wheel's next/previous come to us
+                if (playing) NxCar.mediaStarted(); else NxCar.mediaPaused();
             }
         });
 
@@ -187,6 +194,7 @@ public final class PlaybackService extends MediaSessionService {
         f.setPriority(IntentFilter.SYSTEM_HIGH_PRIORITY - 1);
         ContextCompat.registerReceiver(this, legacyCommands, f, ContextCompat.RECEIVER_EXPORTED);
         handler.postDelayed(saver, 5000);
+        NxCar.connect(this);
     }
 
     @Nullable @Override public MediaSession onGetSession(@NonNull MediaSession.ControllerInfo info) { return session; }

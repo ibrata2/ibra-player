@@ -20,7 +20,7 @@ TitleBar::TitleBar(QWidget *window, QWidget *parent) : QWidget(parent), m_window
     m_logo->setPixmap(Icons::logo(44));
     m_logo->setFixedSize(24, 24);
     m_logo->setScaledContents(true);
-    m_title = new QLabel("iBRA PLAYER", this);
+    m_title = new QLabel("IBRA PLAYER", this);
     m_title->setObjectName("TitleText");
     m_menuStrip = new QWidget(this);
     m_menuLayout = new QHBoxLayout(m_menuStrip);

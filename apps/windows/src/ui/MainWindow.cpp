@@ -190,7 +190,7 @@ protected:
         f.setLetterSpacing(QFont::AbsoluteSpacing, 3);
         p.setFont(f);
         p.setPen(QColor(255, 255, 255, 235));
-        p.drawText(QRect(0, lr.bottom() + 14, width(), 32), Qt::AlignCenter, m_audioOnly ? title : QStringLiteral("iBRA PLAYER"));
+        p.drawText(QRect(0, lr.bottom() + 14, width(), 32), Qt::AlignCenter, m_audioOnly ? title : QStringLiteral("IBRA PLAYER"));
         f.setPointSizeF(10);
         f.setBold(false);
         f.setLetterSpacing(QFont::AbsoluteSpacing, 0);
@@ -204,7 +204,7 @@ private:
 
 // ================================================================== MainWindow
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
-    setWindowTitle("iBRA PLAYER");
+    setWindowTitle("IBRA PLAYER");
     setWindowIcon(QIcon(":/brand/logo.png"));
     setWindowFlag(Qt::FramelessWindowHint);
     setAcceptDrops(true);
@@ -902,7 +902,7 @@ void MainWindow::trigger(const QString &id) {
     else if (id == "apps_site") QDesktopServices::openUrl(QUrl(kAppsSite));
     else if (id == "clear_recent") Library::instance()->clearHistory();
     else if (id == "clear_favorites") {
-        if (QMessageBox::question(this, "iBRA PLAYER", T("q.clearFavorites")) == QMessageBox::Yes)
+        if (QMessageBox::question(this, "IBRA PLAYER", T("q.clearFavorites")) == QMessageBox::Yes)
             Library::instance()->clearFavorites();
     }
     updateMediaActions();
@@ -1056,7 +1056,7 @@ void MainWindow::updateTitle() {
         t = !mt.isEmpty() ? mt : (m_playlist->currentItem() ? m_playlist->currentItem()->displayName() : QString());
     }
     m_title->setMediaTitle(t);
-    setWindowTitle(t.isEmpty() ? QString("iBRA PLAYER") : t + " — iBRA PLAYER");
+    setWindowTitle(t.isEmpty() ? QString("IBRA PLAYER") : t + " — IBRA PLAYER");
 }
 
 // ---------------------------------------------------------------- dialogs
@@ -1098,7 +1098,7 @@ void MainWindow::openUrlDialog() {
     if (!ok || url.isEmpty()) return;
     static const QRegularExpression scheme("^(https?|rtsp|rtsps|rtmp|rtmps|mms|mmsh|srt|udp|rtp|ftp|smb)://", QRegularExpression::CaseInsensitiveOption);
     if (!scheme.match(url).hasMatch()) {
-        QMessageBox::warning(this, "iBRA PLAYER", T("dlg.badUrl"));
+        QMessageBox::warning(this, "IBRA PLAYER", T("dlg.badUrl"));
         return;
     }
     openPaths({url}, m_playlist->count() > 0 && (QApplication::keyboardModifiers() & Qt::ControlModifier));
@@ -1108,7 +1108,7 @@ void MainWindow::openDisc(const QString &kind) {
     QString device;
     if (kind == "dvd" || kind == "bd") {
         QMessageBox box(this);
-        box.setWindowTitle("iBRA PLAYER");
+        box.setWindowTitle("IBRA PLAYER");
         box.setText(kind == "dvd" ? T("disc.dvdPrompt") : T("disc.bdPrompt"));
         QPushButton *folder = box.addButton(T("disc.folder"), QMessageBox::AcceptRole);
         QPushButton *iso = box.addButton(T("disc.iso"), QMessageBox::AcceptRole);
@@ -1168,7 +1168,7 @@ void MainWindow::savePlaylistDialog() {
     QString file = f;
     if (QFileInfo(file).suffix().isEmpty()) file += selected.startsWith("PLS") ? ".pls" : selected.startsWith("M3U8") ? ".m3u8" : ".m3u";
     if (m_playlist->saveTo(file)) osd(T("osd.playlistSaved"));
-    else QMessageBox::warning(this, "iBRA PLAYER", T("dlg.saveFailed"));
+    else QMessageBox::warning(this, "IBRA PLAYER", T("dlg.saveFailed"));
 }
 
 void MainWindow::jumpToDialog() {
@@ -1226,14 +1226,14 @@ void MainWindow::searchSubtitlesOnline() {
 void MainWindow::checkForUpdates(bool silent) {
     if (!m_net) m_net = new QNetworkAccessManager(this);
     QNetworkRequest req(QUrl("https://api.github.com/repos/ibrata2/ibra-player/releases/latest"));
-    req.setHeader(QNetworkRequest::UserAgentHeader, "iBRA-PLAYER");   // no identifiers, no history, no file names
+    req.setHeader(QNetworkRequest::UserAgentHeader, "IBRA-PLAYER");   // no identifiers, no history, no file names
     req.setRawHeader("Accept", "application/vnd.github+json");
     req.setTransferTimeout(15000);
     QNetworkReply *r = m_net->get(req);
     connect(r, &QNetworkReply::finished, this, [this, r, silent] {
         r->deleteLater();
         if (r->error() != QNetworkReply::NoError) {
-            if (!silent) QMessageBox::information(this, "iBRA PLAYER", T("upd.failed"));
+            if (!silent) QMessageBox::information(this, "IBRA PLAYER", T("upd.failed"));
             return;
         }
         const QJsonObject rel = QJsonDocument::fromJson(r->readAll()).object();
@@ -1241,7 +1241,7 @@ void MainWindow::checkForUpdates(bool silent) {
         const QVersionNumber latest = QVersionNumber::fromString(QString(tag).remove(QRegularExpression("^[vV]")));
         const QVersionNumber mine = QVersionNumber::fromString(IBRA_VERSION);
         if (latest.isNull() || latest <= mine) {
-            if (!silent) QMessageBox::information(this, "iBRA PLAYER", T("upd.latest").arg(mine.toString()));
+            if (!silent) QMessageBox::information(this, "IBRA PLAYER", T("upd.latest").arg(mine.toString()));
             return;
         }
         // Pick the installer asset published by our own CI
@@ -1252,11 +1252,11 @@ void MainWindow::checkForUpdates(bool silent) {
         }
         if (asset.isEmpty() || AppSettings::instance()->isPortable()) {
             // Portable copies (and releases without an installer) are updated by hand
-            if (QMessageBox::question(this, "iBRA PLAYER", T("upd.availablePortable").arg(latest.toString(), mine.toString())) == QMessageBox::Yes)
+            if (QMessageBox::question(this, "IBRA PLAYER", T("upd.availablePortable").arg(latest.toString(), mine.toString())) == QMessageBox::Yes)
                 QDesktopServices::openUrl(QUrl(kAppsSite));
             return;
         }
-        if (QMessageBox::question(this, "iBRA PLAYER", T("upd.available").arg(latest.toString(), mine.toString())) != QMessageBox::Yes)
+        if (QMessageBox::question(this, "IBRA PLAYER", T("upd.available").arg(latest.toString(), mine.toString())) != QMessageBox::Yes)
             return;
         downloadAndInstall(asset);
     });
@@ -1266,7 +1266,7 @@ void MainWindow::downloadAndInstall(const QJsonObject &asset) {
     const QUrl url(asset.value("browser_download_url").toString());
     // Only ever download from this project's GitHub releases over HTTPS
     if (url.scheme() != "https" || url.host() != "github.com" || !url.path().startsWith("/ibrata2/ibra-player/releases/download/")) {
-        QMessageBox::warning(this, "iBRA PLAYER", T("upd.verifyFailed"));
+        QMessageBox::warning(this, "IBRA PLAYER", T("upd.verifyFailed"));
         return;
     }
     const qint64 expectedSize = qint64(asset.value("size").toDouble());
@@ -1274,12 +1274,12 @@ void MainWindow::downloadAndInstall(const QJsonObject &asset) {
     if (expectedSha.startsWith("sha256:")) expectedSha = expectedSha.mid(7).toLower(); else expectedSha.clear();
 
     const QString file = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation))
-                             .filePath("iBRA-PLAYER-update-" + QString::number(QDateTime::currentSecsSinceEpoch()) + ".exe");
+                             .filePath("IBRA-PLAYER-update-" + QString::number(QDateTime::currentSecsSinceEpoch()) + ".exe");
     auto *out = new QFile(file, this);
-    if (!out->open(QIODevice::WriteOnly)) { QMessageBox::warning(this, "iBRA PLAYER", T("dlg.saveFailed")); out->deleteLater(); return; }
+    if (!out->open(QIODevice::WriteOnly)) { QMessageBox::warning(this, "IBRA PLAYER", T("dlg.saveFailed")); out->deleteLater(); return; }
 
     auto *progress = new QProgressDialog(T("upd.downloading"), T("upd.cancel"), 0, 100, this);
-    progress->setWindowTitle("iBRA PLAYER");
+    progress->setWindowTitle("IBRA PLAYER");
     progress->setWindowModality(Qt::WindowModal);
     progress->setMinimumDuration(0);
     progress->setAutoClose(false);
@@ -1287,7 +1287,7 @@ void MainWindow::downloadAndInstall(const QJsonObject &asset) {
     progress->setValue(0);
 
     QNetworkRequest req(url);
-    req.setHeader(QNetworkRequest::UserAgentHeader, "iBRA-PLAYER");
+    req.setHeader(QNetworkRequest::UserAgentHeader, "IBRA-PLAYER");
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     QNetworkReply *r = m_net->get(req);
     auto *hash = new QCryptographicHash(QCryptographicHash::Sha256);
@@ -1312,19 +1312,19 @@ void MainWindow::downloadAndInstall(const QJsonObject &asset) {
         delete hash;
         progress->close();
         progress->deleteLater();
-        if (!ok) { QFile::remove(file); QMessageBox::warning(this, "iBRA PLAYER", T("upd.failed")); return; }
+        if (!ok) { QFile::remove(file); QMessageBox::warning(this, "IBRA PLAYER", T("upd.failed")); return; }
         const qint64 size = QFileInfo(file).size();
         if ((expectedSize > 0 && size != expectedSize) || (!expectedSha.isEmpty() && sha != expectedSha)) {
             QFile::remove(file);
             Log::write("warn", QString("update verification failed (size %1/%2)").arg(size).arg(expectedSize));
-            QMessageBox::warning(this, "iBRA PLAYER", T("upd.verifyFailed"));
+            QMessageBox::warning(this, "IBRA PLAYER", T("upd.verifyFailed"));
             return;
         }
         Log::write("info", "update downloaded and verified, starting installer");
         // Silent update over the installed copy; the installer restarts the player afterwards
         const bool started = QProcess::startDetached(file, {"/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
                                                              "/CLOSEAPPLICATIONS", "/RELAUNCH=1"});
-        if (!started) { QMessageBox::warning(this, "iBRA PLAYER", T("upd.failed")); return; }
+        if (!started) { QMessageBox::warning(this, "IBRA PLAYER", T("upd.failed")); return; }
         saveResume();
         close();
         qApp->quit();

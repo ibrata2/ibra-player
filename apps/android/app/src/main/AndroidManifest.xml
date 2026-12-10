@@ -14,9 +14,15 @@
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
+    <!-- Yunovo car service (steering wheel on the Pioneer Y6 and similar units) -->
+    <queries>
+        <package android:name="cn.yunovo.nxos.carservice" />
+        <intent><action android:name="action.cn.yunovo.nxos.carservice" /></intent>
+    </queries>
+
     <application
         android:allowBackup="false"
-        android:label="iBRA PLAYER"
+        android:label="IBRA PLAYER"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme"

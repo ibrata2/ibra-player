@@ -1,4 +1,4 @@
-# iBRA PLAYER
+# IBRA PLAYER
 
 برمجة و تطوير ابراهيم الخزرجي — [Telegram](https://t.me/ibraprogram)
 
@@ -13,15 +13,15 @@ A bilingual (Arabic / English) media player for **Windows 10/11 (64-bit)** with 
 - **Subtitles:** SRT, ASS/SSA, VTT, PGS, VobSub and more; auto-load matching files; Arabic shaping and right-to-left text; encoding detection (UTF-8, Windows-1256, ISO-8859-6…); style, position and delay; secondary subtitles; optional OpenSubtitles web search.
 - **Audio:** track selection, WASAPI exclusive mode, bitstream passthrough (AC-3/E-AC-3/DTS/TrueHD), speaker layout, balance, delay, loudness normalisation, output device choice.
 - **Playlists & library:** M3U / M3U8 / PLS open & save, search, drag reorder, recent files, favorites, resume positions, privacy controls.
-- **Windows integration:** single instance, Explorer “Play with iBRA PLAYER” / “Add to playlist” menu, optional file associations (user confirms in Default Apps), global media keys. Everything is per-user; no administrator rights are needed.
+- **Windows integration:** single instance, Explorer “Play with IBRA PLAYER” / “Add to playlist” menu, optional file associations (user confirms in Default Apps), global media keys. Everything is per-user; no administrator rights are needed.
 - **Hardware decoding:** automatic (safe) by default with software fallback; D3D11VA, DXVA2, Intel Quick Sync, NVDEC selectable.
 
 ### Download / build
 
 Every push to `main` builds on GitHub Actions (Windows, MSYS2 UCRT64), runs a real-media self-test on Windows, and uploads:
 
-- `iBRA PLAYER Setup <version>.exe` — installer (per-user by default, optional all-users)
-- `iBRA PLAYER Portable <version>.zip` — portable build (settings stored next to the exe)
+- `IBRA PLAYER Setup <version>.exe` — installer (per-user by default, optional all-users)
+- `IBRA PLAYER Portable <version>.zip` — portable build (settings stored next to the exe)
 
 Pushing a tag such as `v1.0.0` publishes them as a GitHub Release.
 
@@ -38,7 +38,7 @@ The same sources build on Linux with Qt 6.4+ and libmpv 0.37+ (used for developm
 
 ### Verification
 
-`"iBRA PLAYER.exe" --selftest <out-dir> <files…>` plays each file, checks that playback advances and seeking lands, records the engine's media information and saves a screenshot to `report.json`. CI generates test media in H.264, HEVC, AV1, VP8, VP9, MPEG-1/2/4, WMV, FLV, Theora, 4K HDR10 HEVC, MP3, FLAC, WAV, Opus, AAC, ALAC, AC-3, E-AC-3, DTS, TrueHD, WMA and Arabic subtitles, and fails the build if one does not play. See [docs/verification.md](docs/verification.md).
+`"IBRA PLAYER.exe" --selftest <out-dir> <files…>` plays each file, checks that playback advances and seeking lands, records the engine's media information and saves a screenshot to `report.json`. CI generates test media in H.264, HEVC, AV1, VP8, VP9, MPEG-1/2/4, WMV, FLV, Theora, 4K HDR10 HEVC, MP3, FLAC, WAV, Opus, AAC, ALAC, AC-3, E-AC-3, DTS, TrueHD, WMA and Arabic subtitles, and fails the build if one does not play. See [docs/verification.md](docs/verification.md).
 
 ### Not supported
 

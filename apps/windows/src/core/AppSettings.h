@@ -4,7 +4,7 @@
 #include <QVariant>
 #include <QMap>
 
-// Persistent settings. Stored as INI in %APPDATA%\iBRA PLAYER, or next to the
+// Persistent settings. Stored as INI in %APPDATA%\IBRA PLAYER, or next to the
 // executable when a file named "portable.ini" exists there (portable build).
 class AppSettings : public QObject {
     Q_OBJECT

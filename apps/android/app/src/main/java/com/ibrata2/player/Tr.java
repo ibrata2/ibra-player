@@ -88,18 +88,20 @@ final class Tr {
         p("globalCapture", "Global button capture", "التقاط الأزرار من أي مكان");
         p("enabled", "On", "مفعّل");
         p("disabled", "Off", "غير مفعّل");
-        p("globalCaptureHint", "If the steering wheel buttons do nothing in iBRA PLAYER, turn this on: Settings → Accessibility → iBRA PLAYER → On. Buttons are only taken while iBRA PLAYER is the player you are using; radio and other apps keep their buttons. On Android 13+ you may first need App info → ⋮ → Allow restricted settings.",
-                "إذا أزرار الدركسون ما تشتغل ويه iBRA PLAYER فعّل هذا: الإعدادات ← إمكانية الوصول ← iBRA PLAYER ← تشغيل. البرنامج ياخذ الأزرار فقط وقت يكون هو المشغّل المستخدم، والراديو وباقي التطبيقات تبقى أزرارها تشتغل. بأندرويد 13 وأحدث قد تحتاج أولاً: معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيّدة.");
+        p("globalCaptureHint", "If the steering wheel buttons do nothing in IBRA PLAYER, turn this on: Settings → Accessibility → IBRA PLAYER → On. Buttons are only taken while IBRA PLAYER is the player you are using; radio and other apps keep their buttons. On Android 13+ you may first need App info → ⋮ → Allow restricted settings.",
+                "إذا أزرار الدركسون ما تشتغل ويه IBRA PLAYER فعّل هذا: الإعدادات ← إمكانية الوصول ← IBRA PLAYER ← تشغيل. البرنامج ياخذ الأزرار فقط وقت يكون هو المشغّل المستخدم، والراديو وباقي التطبيقات تبقى أزرارها تشتغل. بأندرويد 13 وأحدث قد تحتاج أولاً: معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيّدة.");
         p("globalCaptureEnable", "Turn on global capture", "تفعيل الالتقاط من أي مكان");
         p("globalCaptureManage", "Accessibility settings", "إعدادات إمكانية الوصول");
-        p("globalCaptureFind", "Find iBRA PLAYER in the list and turn it on", "دوّر على iBRA PLAYER بالقائمة وفعّله");
+        p("globalCaptureFind", "Find IBRA PLAYER in the list and turn it on", "دوّر على IBRA PLAYER بالقائمة وفعّله");
         p("buttonTest", "Button test (last button received)", "فحص الأزرار (آخر زر وصل)");
         p("pressAny", "Press any steering wheel button…", "اضغط أي زر بالدركسون…");
-        p("unitTip", "If nothing appears here when you press a button, the unit sends it only to its own music app. Look in the unit's settings for an option like \"steering wheel for 3rd-party apps\" or \"media app\" and choose iBRA PLAYER, then turn on global capture above.",
-                "إذا ما يطلع شي هنا لما تضغط الزر، فالجهاز يرسله لتطبيق الموسيقى مالته بس. دوّر بإعدادات الجهاز على خيار مثل \"الدركسون للتطبيقات الخارجية\" أو \"تطبيق الوسائط\" واختار iBRA PLAYER، وبعدين فعّل الالتقاط من أي مكان فوق.");
+        p("unitTip", "If nothing appears here when you press a button, the unit sends it only to its own music app. Look in the unit's settings for an option like \"steering wheel for 3rd-party apps\" or \"media app\" and choose IBRA PLAYER, then turn on global capture above.",
+                "إذا ما يطلع شي هنا لما تضغط الزر، فالجهاز يرسله لتطبيق الموسيقى مالته بس. دوّر بإعدادات الجهاز على خيار مثل \"الدركسون للتطبيقات الخارجية\" أو \"تطبيق الوسائط\" واختار IBRA PLAYER، وبعدين فعّل الالتقاط من أي مكان فوق.");
+        p("carServiceOn", "Car service (Yunovo) linked: the steering wheel's next / previous work while IBRA PLAYER plays", "خدمة السيارة (Yunovo) متصلة: التالي والسابق من الدركسون يشتغلن وقت IBRA PLAYER يشغّل");
+        p("carServiceWait", "Connecting to the car service (Yunovo)…", "جاري الاتصال بخدمة السيارة (Yunovo)…");
         p("scanning", "Scanning drives…", "جاري فحص الأقراص…");
         p("grantAll", "Show every folder on the disk", "إظهار كل المجلدات بالهارد");
-        p("grantAllHint", "Tap, then allow \"Access all files\" for iBRA PLAYER", "اضغط هنا ثم فعّل \"السماح بالوصول لكل الملفات\" لـ iBRA PLAYER");
+        p("grantAllHint", "Tap, then allow \"Access all files\" for IBRA PLAYER", "اضغط هنا ثم فعّل \"السماح بالوصول لكل الملفات\" لـ IBRA PLAYER");
         p("updCheck", "Check for updates", "التحقق من التحديثات");
         p("updAuto", "Check for new versions automatically", "التحقق من الإصدارات الجديدة تلقائياً");
         p("updAvailable", "Version %1$s is available (you have %2$s).\nDownload and install it now?", "الإصدار %1$s متوفر (لديك %2$s).\nتنزيله وتثبيته الآن؟");
@@ -111,7 +113,7 @@ final class Tr {
         p("updInstalling", "Installing…", "جاري التثبيت…");
         p("updVerifyFailed", "The update could not be verified, so it was not installed.", "تعذّر التحقق من التحديث، لذلك لم يتم تثبيته.");
         p("updInstallFailed", "The update was not installed.", "لم يتم تثبيت التحديث.");
-        p("updAllowInstall", "Allow iBRA PLAYER to install updates, then tap Update again.", "اسمح لـ iBRA PLAYER بتثبيت التحديثات، ثم اضغط تحديث مرة ثانية.");
+        p("updAllowInstall", "Allow IBRA PLAYER to install updates, then tap Update again.", "اسمح لـ IBRA PLAYER بتثبيت التحديثات، ثم اضغط تحديث مرة ثانية.");
         p("playback", "Playback", "التشغيل");
         p("resumeOnOpen", "Continue the last media when the app opens", "متابعة آخر ملف عند فتح البرنامج");
         p("rememberPos", "Remember the position of each file", "تذكّر موضع كل ملف");

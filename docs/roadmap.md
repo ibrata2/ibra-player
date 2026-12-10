@@ -1,4 +1,4 @@
-# iBRA PLAYER roadmap
+# IBRA PLAYER roadmap
 
 Stages are goals, not completed features. Each item becomes supported only after implementation and verification.
 

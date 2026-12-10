@@ -1,4 +1,4 @@
-# iBRA PLAYER architecture
+# IBRA PLAYER architecture
 
 ## Platform approach
 

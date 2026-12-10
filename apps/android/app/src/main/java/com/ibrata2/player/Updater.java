@@ -66,7 +66,7 @@ final class Updater {
                 UI.post(() -> {
                     if (a.isFinishing()) { busy = false; return; }
                     new AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
-                            .setTitle("iBRA PLAYER " + tag)
+                            .setTitle("IBRA PLAYER " + tag)
                             .setMessage(String.format(Tr.t("updAvailable"), tag, mine))
                             .setPositiveButton(Tr.t("updNow"), (d, w) -> download(a, chosen))
                             .setNegativeButton(Tr.t("updLater"), (d, w) -> busy = false)
@@ -108,7 +108,7 @@ final class Updater {
         box.addView(label);
         box.addView(bar);
         AlertDialog dlg = new AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("iBRA PLAYER").setView(box).setCancelable(false).show();
+                .setTitle("IBRA PLAYER").setView(box).setCancelable(false).show();
 
         new Thread(() -> {
             File out = new File(a.getCacheDir(), "update.apk");
@@ -197,7 +197,7 @@ final class Updater {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(15000);
             c.setReadTimeout(30000);
-            c.setRequestProperty("User-Agent", "iBRA-PLAYER");
+            c.setRequestProperty("User-Agent", "IBRA-PLAYER");
             c.setRequestProperty("Accept", u.startsWith("https://api.github.com") ? "application/vnd.github+json" : "application/octet-stream");
             int code = c.getResponseCode();
             if (code >= 300 && code < 400) {

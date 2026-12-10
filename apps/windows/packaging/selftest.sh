@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Generate real media in many formats and play each one through iBRA PLAYER.
-# Usage: selftest.sh "<path to iBRA PLAYER.exe>" <work-dir>
+# Generate real media in many formats and play each one through IBRA PLAYER.
+# Usage: selftest.sh "<path to IBRA PLAYER.exe>" <work-dir>
 set -uo pipefail
 EXE="$1"
 WORK="$2"
@@ -16,7 +16,7 @@ S="-f lavfi -i sine=frequency=523:sample_rate=48000:duration=6"
 cat > ar.srt <<'EOF'
 1
 00:00:00,500 --> 00:00:07,500
-مرحباً بكم في iBRA PLAYER
+مرحباً بكم في IBRA PLAYER
 نص مختلط: Arabic + English 123
 EOF
 mk() { ffmpeg $Q "$@" || echo "skip: ${@: -1}"; }

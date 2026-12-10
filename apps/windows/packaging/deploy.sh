@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble a self-contained iBRA PLAYER folder from an MSYS2 UCRT64 build.
+# Assemble a self-contained IBRA PLAYER folder from an MSYS2 UCRT64 build.
 # Usage: deploy.sh <build-dir> <stage-dir>
 set -euo pipefail
 BUILD="$1"
@@ -9,7 +9,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
-cp "$BUILD/iBRA PLAYER.exe" "$STAGE/"
+cp "$BUILD/IBRA PLAYER.exe" "$STAGE/"
 
 # Qt plugins needed at runtime
 QTPLUG="$PREFIX/share/qt6/plugins"
@@ -42,7 +42,7 @@ collect() {
   ntldd -R "$1" 2>/dev/null | awk '{print $3}' | tr '\\' '/' | grep -i "/ucrt64/bin/" || true
 }
 declare -A seen
-queue=("$STAGE/iBRA PLAYER.exe" "$STAGE"/platforms/*.dll "$STAGE"/imageformats/*.dll "$STAGE"/tls/*.dll "$STAGE"/styles/*.dll)
+queue=("$STAGE/IBRA PLAYER.exe" "$STAGE"/platforms/*.dll "$STAGE"/imageformats/*.dll "$STAGE"/tls/*.dll "$STAGE"/styles/*.dll)
 for target in "${queue[@]}"; do
   [ -f "$target" ] || continue
   while IFS= read -r dll; do

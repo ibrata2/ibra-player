@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(IBRA_PLAYER VERSION 1.0.10 LANGUAGES CXX)
+project(IBRA_PLAYER VERSION 1.0.11 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,6 +55,6 @@ target_link_libraries(ibra-player PRIVATE
 if(WIN32)
     target_link_libraries(ibra-player PRIVATE dwmapi user32 shell32 advapi32)
 endif()
-set_target_properties(ibra-player PROPERTIES OUTPUT_NAME "iBRA PLAYER")
+set_target_properties(ibra-player PROPERTIES OUTPUT_NAME "IBRA PLAYER")
 
 install(TARGETS ibra-player RUNTIME DESTINATION .)

@@ -32,7 +32,7 @@ void Log::init() {
         QFile::rename(g_file, g_file + ".1");
     }
     qInstallMessageHandler(qtHandler);
-    write("info", QString("iBRA PLAYER %1 started on %2 (%3)")
+    write("info", QString("IBRA PLAYER %1 started on %2 (%3)")
                       .arg(IBRA_VERSION, QSysInfo::prettyProductName(), QSysInfo::currentCpuArchitecture()));
 }
 

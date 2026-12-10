@@ -24,7 +24,7 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent) {
     logo->setMinimumHeight(156);
     logo->setAlignment(Qt::AlignCenter);
     v->addWidget(logo);
-    auto *name = new QLabel("iBRA PLAYER");
+    auto *name = new QLabel("IBRA PLAYER");
     name->setAlignment(Qt::AlignCenter);
     name->setStyleSheet("font-size: 20pt; font-weight: 800; letter-spacing: 2px;");
     v->addWidget(name);

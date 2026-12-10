@@ -11,8 +11,8 @@ import android.view.accessibility.AccessibilityEvent;
 /**
  * Optional global button capture. Many head units inject steering-wheel keys as
  * ordinary key events that only reach the app in front (or only their own music
- * app). With this service enabled iBRA PLAYER receives them everywhere.
- * Keys are only consumed while iBRA PLAYER is the active player, so radio and
+ * app). With this service enabled IBRA PLAYER receives them everywhere.
+ * Keys are only consumed while IBRA PLAYER is the active player, so radio and
  * other apps keep working when you switch to them.
  */
 public final class KeyCaptureService extends AccessibilityService {

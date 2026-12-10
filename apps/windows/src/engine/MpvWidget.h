@@ -1,4 +1,4 @@
-// iBRA PLAYER — playback engine. libmpv (FFmpeg + libass + libplacebo) rendered
+// IBRA PLAYER — playback engine. libmpv (FFmpeg + libass + libplacebo) rendered
 // into a QOpenGLWidget through the mpv render API, so glass UI overlays are
 // composed by Qt and never touch the video frames themselves.
 #pragma once

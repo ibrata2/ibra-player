@@ -66,7 +66,7 @@ static const QList<std::tuple<QString, const char *, int, int>> kSliderFields = 
     {"shadow", "ts.shadow", 0, 40}, {"radius", "ts.radius", 0, 30}, {"buttonSize", "ts.buttonSize", 26, 64}};
 
 ThemeStudio::ThemeStudio(QWidget *parent) : QDialog(parent) {
-    setWindowTitle(T("act.themeStudio") + " — iBRA PLAYER");
+    setWindowTitle(T("act.themeStudio") + " — IBRA PLAYER");
     resize(1040, 700);
     m_savedId = ThemeManager::instance()->current().id;
     m_previewTimer.setSingleShot(true);
@@ -225,21 +225,21 @@ ThemeStudio::ThemeStudio(QWidget *parent) : QDialog(parent) {
     connect(close, &QPushButton::clicked, this, &ThemeStudio::reject);
     connect(m_delete, &QPushButton::clicked, this, [this] {
         if (m_edit.builtIn) return;
-        if (QMessageBox::question(this, "iBRA PLAYER", T("q.deleteTheme").arg(m_edit.name(I18n::instance()->isRtl()))) != QMessageBox::Yes) return;
+        if (QMessageBox::question(this, "IBRA PLAYER", T("q.deleteTheme").arg(m_edit.name(I18n::instance()->isRtl()))) != QMessageBox::Yes) return;
         ThemeManager::instance()->deleteUserTheme(m_edit.id);
         m_savedId = ThemeManager::instance()->current().id;
         refreshList();
     });
     connect(exp, &QPushButton::clicked, this, [this] {
-        const QString f = QFileDialog::getSaveFileName(this, T("ts.export"), m_edit.nameEn + ".ibratheme", "iBRA theme (*.ibratheme *.json)");
-        if (!f.isEmpty() && !ThemeManager::instance()->exportTheme(m_edit, f)) QMessageBox::warning(this, "iBRA PLAYER", T("dlg.saveFailed"));
+        const QString f = QFileDialog::getSaveFileName(this, T("ts.export"), m_edit.nameEn + ".ibratheme", "IBRA theme (*.ibratheme *.json)");
+        if (!f.isEmpty() && !ThemeManager::instance()->exportTheme(m_edit, f)) QMessageBox::warning(this, "IBRA PLAYER", T("dlg.saveFailed"));
     });
     connect(imp, &QPushButton::clicked, this, [this] {
-        const QString f = QFileDialog::getOpenFileName(this, T("ts.import"), QString(), "iBRA theme (*.ibratheme *.json)");
+        const QString f = QFileDialog::getOpenFileName(this, T("ts.import"), QString(), "IBRA theme (*.ibratheme *.json)");
         if (f.isEmpty()) return;
         Theme t;
         if (ThemeManager::instance()->importTheme(f, &t)) { m_savedId = t.id; refreshList(); }
-        else QMessageBox::warning(this, "iBRA PLAYER", T("ts.importFailed"));
+        else QMessageBox::warning(this, "IBRA PLAYER", T("ts.importFailed"));
     });
 
     refreshList();

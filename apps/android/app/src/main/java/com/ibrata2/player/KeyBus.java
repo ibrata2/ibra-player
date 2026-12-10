@@ -50,7 +50,7 @@ final class KeyBus {
         } else {
             return false;
         }
-        if (code == lastFireCode && now - lastFireTime < 250) return false;       // same press via two channels
+        if (code == lastFireCode && now - lastFireTime < 450) return false;       // same press via two channels
         lastFireCode = code;
         lastFireTime = now;
         return true;
